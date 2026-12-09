@@ -1,0 +1,24 @@
+{
+  "U0A61T0HWQ7": {
+    "emp_id": "E101",
+    "role": "employee"
+  },
+  "U0A6W8D51MX": {
+    "emp_id": "E102",
+    "role": "employee"
+  },
+  "U0A7BKBLT88": {
+    "emp_id": "HR001",
+    "role": "hr"
+ },
+  "529bfce6-10a6-47d8-bf9b-c672cb4a2f79": {
+    "emp_id": "E107",
+    "role": "hr",
+    "email": "lakshitsehdev21@gmail.com"
+  },
+  "aa6e7722-39ab-4a47-9fd3-49edfd8846e0": {
+    "emp_id": "E007",
+    "role": "hr",
+    "email": "maheshwaripranjal784@gmail.com"
+  }
+}

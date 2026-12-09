@@ -1,0 +1,138 @@
+{
+  "employees": {
+    "description": "Employee master data",
+    "columns": {
+      "emp_id": "Employee ID (TEXT, primary key)",
+      "name": "Employee name (TEXT)",
+      "department": "Department name (TEXT)",
+      "email": "Employee email (TEXT)"
+    }
+  },
+  "leaves": {
+    "description": "Employee leave balances",
+    "columns": {
+      "emp_id": "Employee ID (TEXT, foreign key)",
+      "balance": "Remaining leave balance (INTEGER)"
+    }
+  },
+  "salaries": {
+    "description": "Employee salary details",
+    "columns": {
+      "emp_id": "Employee ID (TEXT, foreign key)",
+      "salary": "Annual salary (INTEGER)"
+    }
+  },
+  "leave_log": {
+    "description": "Audit log of leave applications",
+    "columns": {
+      "id": "Auto-increment identifier",
+      "emp_id": "Employee ID",
+      "created_at": "When leave was applied",
+      "total_leaves_before": "Balance before deduction",
+      "leaves_requested": "Number of leaves requested",
+      "start_date": "Leave start date",
+      "end_date": "Leave end date",
+      "status" : "Leave approved or not",
+      "jira_issue_key": "Issue key",
+      "total_leaves_after": "Balance after deduction"
+    }
+  },
+  "payslips": {
+    "description": "Monthly payslip breakdown for employees",
+    "columns": {
+      "emp_id": "Employee ID (TEXT, foreign key)",
+      "month": "Payslip month (TEXT, e.g., January 2026)",
+      "basic": "Basic salary component (REAL)",
+      "hra": "House Rent Allowance (REAL)",
+      "bonus": "Bonus component (REAL)",
+      "pf": "Provident Fund deduction (REAL)",
+      "tax": "Tax deduction (REAL)",
+      "deductions": "Total deductions (REAL)",
+      "net_salary": "Net salary after deductions (REAL)"
+    }
+  },
+
+  "timesheets": {
+    "description": "Daily timesheet entries for employees",
+    "columns": {
+      "emp_id": "Employee ID (TEXT, foreign key)",
+      "date": "Work date (DATE)",
+      "hours": "Number of hours worked (INTEGER)",
+      "project": "Project name (TEXT)"
+    }
+  },
+
+  "performance_goals": {
+    "description": "Performance goals assigned to employees",
+    "columns": {
+      "emp_id": "Employee ID (TEXT, foreign key)",
+      "goal_title": "Title of the goal (TEXT)",
+      "status": "Goal status (TEXT: In Progress, Completed, Pending)",
+      "deadline": "Goal deadline (DATE)"
+    }
+  },
+
+  "recruitment": {
+    "description": "Recruitment tracking data",
+    "columns": {
+      "candidate_id": "Candidate ID (TEXT)",
+      "position": "Job position applied for (TEXT)",
+      "status": "Recruitment stage (TEXT: Screening, Interview, Offer, Joined)",
+      "assigned_hr": "HR employee ID handling the candidate (TEXT, foreign key to employees.emp_id)"
+    }
+  },
+
+  "project_allocations": {
+    "description": "Employee project allocations including assigned weekly hours and overtime policy",
+    "columns": {
+      "id": "Auto-increment identifier",
+      "emp_id": "Employee ID assigned to the project",
+      "project_id": "Project ID assigned to the employee",
+      "hours_per_week": "Assigned regular hours per week for the project",
+      "overtime_allowed": "Whether overtime is allowed for the project (YES/NO)",
+      "overtime_hours_per_week": "Allowed overtime hours per week for the project"
+    }
+  },
+
+  "projects": {
+    "description": "Project master data",
+    "columns": {
+      "project_id": "Project ID (TEXT, primary key)",
+      "name": "Project name",
+      "description": "Project description"
+    }
+  },
+
+  "timesheet_log": {
+    "description": "Submitted daily timesheet entries for employees",
+    "columns": {
+      "id": "Auto-increment identifier",
+      "emp_id": "Employee ID",
+      "project_id": "Project ID",
+      "date": "Timesheet date",
+      "hours": "Total submitted hours",
+      "overtime_hours": "Submitted overtime hours",
+      "week_start": "Week start date",
+      "week_end": "Week end date",
+      "status": "Timesheet status",
+      "jira_issue_key": "Jira issue key",
+      "approved_by": "HR employee who approved",
+      "approved_at": "Approval timestamp",
+      "created_at": "Created timestamp",
+      "updated_at": "Updated timestamp"
+    }
+  },
+
+  "chat_history": {
+    "description": "Stores conversation history per session for context-aware responses",
+    "columns": {
+      "id": "Auto-increment identifier (INTEGER, primary key)",
+      "session_id": "Unique session identifier (TEXT)",
+      "role": "Message sender: user or assistant (TEXT)",
+      "content": "Message content (TEXT)",
+      "created_at": "Timestamp of the message (TEXT)"
+    }
+  }
+}
+
+

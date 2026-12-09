@@ -1,0 +1,24 @@
+# Environment
+.env
+.env.*
+
+# Python cache
+__pycache__/
+**/__pycache__/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Databases
+# *.db
+
+# Mac
+.DS_Store
+
+# Virtual env
+myenv/
+venv/
+.venv/
+env/
+ENV/
